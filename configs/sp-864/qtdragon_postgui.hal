@@ -1,0 +1,16 @@
+# QtDragon postgui HAL — SP-864
+# Ładowany po utworzeniu pinów QtDragon
+
+# --- Manual tool change (emulowane przez QtDragon) ---
+net tool-change-request     iocontrol.0.tool-change       =>  hal_manualtoolchange.change
+net tool-change-confirmed   iocontrol.0.tool-changed      <=  hal_manualtoolchange.changed
+net tool-number             iocontrol.0.tool-prep-number  =>  hal_manualtoolchange.number
+net tool-prepare-loopback   iocontrol.0.tool-prepare      =>  iocontrol.0.tool-prepared
+
+# --- External offsets: auto-podnoszenie Z przy pauzie ---
+net spindle-pause     qtdragon.spindle-inhibit  =>  spindle.0.inhibit
+net eoffset_clear     qtdragon.eoffset-clear    =>  axis.z.eoffset-clear
+net eoffset_count     qtdragon.eoffset-spindle-count => axis.z.eoffset-counts
+net eoffset           qtdragon.eoffset-value    <=  axis.z.eoffset
+setp axis.z.eoffset-enable 1
+setp axis.z.eoffset-scale 1.0
